@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="product-container">
+    <div class="product-details">
+        <h2>{{ product.name }}</h2>
+        <p><strong>ID:</strong> {{ product.id }}</p>
+        <p><strong>Price:</strong> ${{ product.price }}</p>
+        <p><strong>Stock:</strong> {{ product.stock }}</p>
+        <p><strong>Created At:</strong> {{ product.created_at }}</p>
+        <p><strong>Updated At:</strong> {{ product.updated_at }}</p>
+        <p><strong>Description:</strong> {{ product.description }}</p>
+        {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}" style="max-width:100%;margin-top:16px;">
+        {% endif %}
+    </div>
+    <div class="product-actions">
+        <a href="{% url 'update_product' product.id %}" class="edit-btn">Edit Product</a>
+        <a href="{% url 'delete_product' product.id %}" class="delete-btn">Delete Product</a>
+    </div>
+</div>
+
+<style>
+.product-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.product-details h2 {
+    margin-bottom: 10px;
+    color: #333;
+}
+.product-details p {
+    margin: 8px 0;
+    color: #555;
+}
+.product-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+}
+.edit-btn, .delete-btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #eee;
+    color: #333;
+    transition: background 0.2s;
+}
+.edit-btn:hover {
+    background: #cce5ff;
+}
+.delete-btn:hover {
+    background: #ffcccc;
+}
+</style>
+{% endblock %}

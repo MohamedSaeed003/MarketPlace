@@ -1,0 +1,102 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Product Page{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f0ff 0%, #f8fbff 100%);
+            color: #222;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e7ef;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(79,140,255,0.07);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #4f8cff;
+            letter-spacing: 1px;
+        }
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+        nav a {
+            color: #4f8cff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.2s, color 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background: #4f8cff;
+            color: #fff;
+        }
+        main {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(79,140,255,0.09);
+            padding: 2.5rem;
+            min-height: 450px;
+        }
+        footer {
+            background: #4f8cff;
+            color: #fff;
+            text-align: center;
+            padding: 1.2rem 0;
+            margin-top: 3rem;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 -2px 8px rgba(79,140,255,0.07);
+        }
+        @media (max-width: 700px) {
+            main {
+                padding: 1rem;
+            }
+            header, footer {
+                padding: 1rem;
+            }
+            nav {
+                gap: 1rem;
+            }
+            header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Product Store</h1>
+        <nav>
+            <a href="/product" >Home</a>
+            <a href="/product/showall" >Products</a>
+            <a href="/aboutus/about" >About</a>
+            <a href="/contactus/contact" >Contact</a>
+        </nav>
+    </header>
+    <main>
+        {% block main %}
+        <!-- Child templates will inject content here -->
+        {% endblock %}
+    </main>
+    <footer>
+        &copy; 2024 Product Store. All rights reserved.
+    </footer>
+</body>
+</html>

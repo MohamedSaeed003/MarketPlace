@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="landing-container">
+    <h1>Welcome to Our Landing Page</h1>
+    <p>Discover amazing features and get started today!</p>
+    <a href="" class="cta-button">Get Started</a>
+</div>
+
+<style>
+.landing-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    text-align: center;
+}
+.landing-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #2d3748;
+}
+.landing-container p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #4a5568;
+}
+.cta-button {
+    display: inline-block;
+    padding: 12px 32px;
+    background: #3182ce;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.cta-button:hover {
+    background: #2b6cb0;
+}
+</style>
+{% endblock %}
