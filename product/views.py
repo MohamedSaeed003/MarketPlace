@@ -42,14 +42,15 @@ def show_product(request, id):
     return render(request, 'product/product.html', {'product': product})
 
 def create_product(request):
+    from product.forms import ProductForm
     if request.method == 'POST':
-        name = request.POST.get('name')
-        description = request.POST.get('description')
-        price = request.POST.get('price')
-        product = Product(name=name, description=description, price=price)
-        product.save()
-        return redirect(show_product, id=product.id)
-    return render(request, 'product/create.html')
+        form = ProductForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect(all_product)
+    else:
+        form = ProductForm()
+    return render(request, 'product/create.html', {'form': form})
 
 def delete_product(request, id):
     product = get_object_or_404(Product, id=id)
@@ -57,14 +58,13 @@ def delete_product(request, id):
     return redirect(all_product)
 
 def update_product(request, id):
+    from product.forms import ProductForm
     product = get_object_or_404(Product, id=id)
     if request.method == 'POST':
-        product.name = request.POST.get('name')
-        product.price = request.POST.get('price')
-        product.image = request.POST.get('image')
-        product.stock = request.POST.get('stock')
-        product.description = request.POST.get('description')
-        product.save()
-        return redirect(show_product, id=product.id)
-    return render(request, 'product/update.html', {'product': product})
-
+        form = ProductForm(request.POST, request.FILES, instance=product)
+        if form.is_valid():
+            form.save()
+            return redirect('show_product', id=product.id)
+    else:
+        form = ProductForm(instance=product)
+    return render(request, 'product/update.html', {'form': form, 'product': product})

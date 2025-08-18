@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="delete-category-container">
+    <h2>Delete Category: {{ category.name }}</h2>
+    <div class="warning-message">
+        <strong>Warning:</strong> Deleting this category will also delete <span style="color:#e74c3c;font-weight:600;">all products</span> in this category. This action cannot be undone.
+    </div>
+    <h3>Products in this category:</h3>
+    {% if category.product_set.all %}
+        <ul class="product-list">
+            {% for product in category.product_set.all %}
+                <li>{{ product.name }} (ID: {{ product.id }})</li>
+            {% empty %}
+                <li>No products in this category.</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No products in this category.</p>
+    {% endif %}
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        <a href="{% url 'category.index' %}" class="btn btn-cancel">Cancel</a>
+    </form>
+</div>
+<style>
+.delete-category-container {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 32px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.warning-message {
+    background: #fff3f0;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+}
+.product-list {
+    margin-bottom: 18px;
+    padding-left: 18px;
+}
+.product-list li {
+    margin-bottom: 6px;
+    color: #555;
+}
+.delete-form {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+}
+.btn.btn-danger {
+    background: #e74c3c;
+    color: #fff;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn.btn-danger:hover {
+    background: #c0392b;
+}
+.btn.btn-cancel {
+    background: #eee;
+    color: #333;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn.btn-cancel:hover {
+    background: #ccc;
+}
+</style>
+{% endblock %}
+

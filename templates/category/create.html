@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="category-form-container">
+    <h2>Add New Category</h2>
+    <form method="post" enctype="multipart/form-data" class="category-form">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.image.label_tag }}
+            {{ form.image }}
+            {{ form.image.errors }}
+        </div>
+        <button type="submit" class="submit-btn">Add Category</button>
+    </form>
+</div>
+<style>
+.category-form-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    background: #fff;
+    padding: 2rem 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.category-form h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+.form-group {
+    margin-bottom: 1.2rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+.form-group input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #e0e7ef;
+    border-radius: 5px;
+    font-size: 1rem;
+    background: #f8fbff;
+}
+.submit-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: #4f8cff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.submit-btn:hover {
+    background: #357ae8;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="category-table-container">
+    <h2>Category List</h2>
+    <a href="{% url 'category.create' %}" class="create-btn">+ Create New Category</a>
+    {% if categories %}
+    <table class="category-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Product Count</th>
+                <th>Show</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+            <tr>
+                <td>{{ category.id }}</td>
+                <td>{{ category.name }}</td>
+                <td>{{ category.description }}</td>
+                <td>{{ category.product_set.count }}</td>
+                <td>
+                    <a href="{% url 'category.detail' category.id %}" class="show-btn">Show</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-message">No categories found. <a href="{% url 'category.create' %}">Create one?</a></p>
+    {% endif %}
+</div>
+<style>
+.category-table-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 32px;
+}
+.create-btn {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 22px;
+    background: #357ae8;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+.create-btn:hover {
+    background: #4f8cff;
+}
+.category-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+.category-table th, .category-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e0e7ef;
+    text-align: left;
+}
+.category-table th {
+    background: #f8fbff;
+    color: #357ae8;
+    font-weight: 600;
+}
+.show-btn, .edit-btn, .delete-btn {
+    padding: 6px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 500;
+    margin-right: 6px;
+    transition: background 0.2s;
+    color: #fff;
+}
+.show-btn {
+    background: #4f8cff;
+}
+.edit-btn {
+    background: #357ae8;
+}
+.delete-btn {
+    background: #e74c3c;
+}
+.show-btn:hover {
+    background: #357ae8;
+}
+.edit-btn:hover {
+    background: #4f8cff;
+}
+.delete-btn:hover {
+    background: #c0392b;
+}
+.empty-message {
+    color: #888;
+    font-size: 1.1rem;
+    margin-top: 24px;
+    text-align: center;
+}
+</style>
+{% endblock %}

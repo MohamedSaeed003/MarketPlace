@@ -5,25 +5,36 @@
     <h2>Add New Product</h2>
     <form method="post" enctype="multipart/form-data" class="product-form">
         {% csrf_token %}
+        {{ form.non_field_errors }}
         <div class="form-group">
-            <label for="name">Product Name</label>
-            <input type="text" id="name" name="name" required placeholder="Enter product name">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {{ form.name.errors }}
         </div>
         <div class="form-group">
-            <label for="price">Price ($)</label>
-            <input type="number" id="price" name="price" required min="0" step="0.01" placeholder="Enter price">
+            {{ form.price.label_tag }}
+            {{ form.price }}
+            {{ form.price.errors }}
         </div>
         <div class="form-group">
-            <label for="image">Image (optional)</label>
-            <input type="file" id="image" name="image" accept="image/*">
+            {{ form.image.label_tag }}
+            {{ form.image }}
+            {{ form.image.errors }}
         </div>
         <div class="form-group">
-            <label for="stock">Stock Quantity</label>
-            <input type="number" id="stock" name="stock" required min="0" placeholder="Enter stock quantity">
+            {{ form.stock.label_tag }}
+            {{ form.stock }}
+            {{ form.stock.errors }}
         </div>
         <div class="form-group">
-            <label for="name">Product Description (optional)</label>
-            <input type="text" id="description" name="description" placeholder="Enter product description">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.category.label_tag }}
+            {{ form.category }}
+            {{ form.category.errors }}
         </div>
         <button type="submit" class="submit-btn">Add Product</button>
     </form>
@@ -48,31 +59,30 @@
 .form-group label {
     display: block;
     margin-bottom: 0.5rem;
-    font-weight: 500;
-    color: #444;
+    color: #555;
 }
-.form-group input[type="text"],
-.form-group input[type="number"],
-.form-group input[type="file"] {
+.form-group input, .form-group select, .form-group textarea {
     width: 100%;
     padding: 0.6rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    border: 1px solid #e0e7ef;
+    border-radius: 5px;
     font-size: 1rem;
+    background: #f8fbff;
 }
 .submit-btn {
     width: 100%;
     padding: 0.8rem;
-    background: #007bff;
+    background: #4f8cff;
     color: #fff;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 1.1rem;
+    font-weight: 600;
     cursor: pointer;
     transition: background 0.2s;
 }
 .submit-btn:hover {
-    background: #0056b3;
+    background: #357ae8;
 }
 </style>
 {% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="update-container">
+    <h2 class="update-title">Update Category</h2>
+    <form class="update-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.description.label_tag }}
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.image.label_tag }}
+            <input type="file" id="image" name="image" accept="image/*">
+            {{ form.image.errors }}
+            {% if category.image %}
+                <div style="margin-top:10px;">
+                    <img src="{{ category.image.url }}" alt="Category Image" style="max-width:100px;max-height:100px;border-radius:6px;">
+                </div>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+<style>
+.update-container {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 32px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.update-title {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #333;
+}
+.update-form .form-group {
+    margin-bottom: 18px;
+}
+.update-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #555;
+}
+.form-control {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #e0e7ef;
+    border-radius: 5px;
+    font-size: 1rem;
+    background: #f8fbff;
+}
+.btn.btn-primary {
+    width: 100%;
+    padding: 0.8rem;
+    background: #4f8cff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: inline-block;
+}
+.btn.btn-primary:hover {
+    background: #357ae8;
+}
+.btn.btn-danger {
+    width: auto;
+    padding: 0.8rem;
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+</style>
+{% endblock %}
